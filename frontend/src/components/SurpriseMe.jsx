@@ -188,7 +188,7 @@ const SurpriseMe = ({ state }) => {
 
   useEffect(() => {
     if (state.carouselAData) {
-      setRandomBook(state.carouselAData?.items?.[7]);
+      setRandomBook(state.carouselAData?.docs?.[7] || state.carouselAData?.docs?.[0]);
     }
   }, [state.carouselAData])
 
@@ -207,8 +207,8 @@ const SurpriseMe = ({ state }) => {
     }
   }, [isClicked])
 
-  const image = randomBook?.volumeInfo?.imageLinks?.smallThumbnail || book_empty;
-  const title = randomBook?.volumeInfo?.title || "N/A";
+  const image = randomBook?.cover_i ? `https://covers.openlibrary.org/b/id/${randomBook.cover_i}-M.jpg` : book_empty;
+  const title = randomBook?.title || "N/A";
 
   const toolTip = () => {
     return createPortal(

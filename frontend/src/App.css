@@ -109,12 +109,12 @@ body{
 
 @font-face {
   font-family: Monday Feelings; 
-  src: url("../public/fonts/MondayFeelings-7BD2l.ttf") format('truetype');
+  src: url("/fonts/MondayFeelings-7BD2l.ttf") format('truetype');
 }
 
 @font-face {
   font-family: Fasthin;
-  src: url("../public/fonts/FasthinRegular-9MWOZ.ttf") format('truetype');
+  src: url("/fonts/FasthinRegular-9MWOZ.ttf") format('truetype');
 }
 
 @theme inline {

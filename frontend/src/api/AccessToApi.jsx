@@ -21,7 +21,8 @@ export const fetchBookByAuthorOL = async (searchText, page) => {
 };
 
 export const fetchBookAuthorAndTitleOL = async (searchText, page, author) => {
-  return apiGet(`/opensearch/title-author?title=${searchText}&author=${author}&page=${page}`);
+  const params = new URLSearchParams({ q: searchText, author, page });
+  return apiGet(`/opensearch/title-author?${params}`);
 };
 
 export const fetchWorks = async (workId) => {

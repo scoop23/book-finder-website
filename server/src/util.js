@@ -1,156 +1,52 @@
-const axios = require("axios")
-require('dotenv').config();
-const genres = require("../../shared/constants/genres.json");
+const axios = require('axios');
+const genres = require('../../shared/constants/genres.json');
+const { getBookFromSearch, searchBooks } = require('./openLibUtil');
 
-const GOOGLE_BOOKS_BASE_URL = process.env.GOOGLE_BOOKS_BASE_URL;
-const apikey = process.env.API_KEY;
-const nyApiKey = process.env.NEW_YORK_TIMES_API;
-
-async function fetchFromUrl(url, param = {}) {
-  try {
-    const response = await axios.get(url, {
-      params: param
-    })
-
-    return response.data;
-
-  } catch (err) {
-    console.error('Error fetching data :', err.message);
-    if (err.response) {
-      console.error('Status:', err.response.status);
-      console.error('Data:', err.response.data);
-    }
-    throw err;
-  }
+function getTitleByAuthor(query, res, page) {
+  return getBookFromSearch(null, res, { type: 'author', q: query, page });
 }
 
-async function getTitleByAuthor(query, res, page) {
-  try {
-    const response = await axios.get(GOOGLE_BOOKS_BASE_URL, {
-      params: {
-        q: `inauthor:${query}`,
-        key: apikey,
-        maxResults: 10,
-        startIndex: (page - 1) * 10
-      }
-    });
-    return res.json(response.data);
-  } catch (err) {
-    console.error('Error fetchinsg data from Google Books API:', err.message);
-    if (err.response) {
-      console.error('Status:', err.response.status);
-      console.error('Data:', err.response.data);
-    }
-    res.status(500).json({ error: "FAILED TO FETCH DATA" });
-  }
+function getTitleName(query, res, page) {
+  return getBookFromSearch(null, res, { type: 'title', q: query, page });
 }
 
-async function getTitleAndAuthor(arr, res, page) {
-  try {
-    const response = await axios.get(GOOGLE_BOOKS_BASE_URL, {
-      params: {
-        q: `intitle:${arr[0]}+inauthor:${arr[1]}`,
-        key: apikey,
-        orderBy: `relevance`,
-        langRestrict: `en`, // for some reason doesn't work,
-        maxResults: 10,
-        startIndex: (page - 1) * 10
-      }
-    })
-    const url = new URL("https://www.googleapis.com/books/v1/volumes");
-    // url.search = new URLSearchParams({
-    //   q: `intitle:${arr[0]}+inauthor:${arr[1]}`,
-    //   key: apikey,
-    //   orderBy: "relevance",
-    //   langRestrict : "en"
-    // }).toString();
-
-    // console.log(url.toString());
-
-
-    return res.json(response.data) // sending the data to the frontend
-  } catch (err) {
-    console.error("Bro really? ", err)
-    if (err.response) {
-      console.error('Status', err.response.status)
-      console.error('Data', err.response.data)
-    }
-    res.status(500).json({ error: "FAILED TO FETCH DATA" })
-  }
+function getTitleAndAuthor([title, author], res, page) {
+  return getBookFromSearch(null, res, { type: 'title-author', q: title, author, page });
 }
 
 async function getQuotes(res) {
   try {
-    const response = await axios.get("https://zenquotes.io/api/random");
-
-    return res.json(response.data)
-  } catch (e) {
-    console.error("Error Fetching Quotes", e);
+    const response = await axios.get('https://zenquotes.io/api/random', { timeout: 30000 });
+    return res.json(response.data);
+  } catch {
+    return res.status(502).json({ error: 'Unable to load a quote. Please try again later.' });
   }
 }
 
-async function getRandomBooks(res) {
+async function sendSubjectBooks(genre, res, random = false) {
+  try {
+    const params = {
+      subject: genre.toLowerCase(),
+      limit: 10,
+      page: 1,
+      fields: 'key,title,author_name,cover_i,cover_edition_key,first_publish_year,subject,language',
+      ...(random ? { sort: 'random' } : {}),
+    };
+    return res.json(await searchBooks(params));
+  } catch (error) {
+    const status = error.response?.status === 429 ? 429 : 502;
+    return res.status(status).json({ error: 'Open Library is unavailable or busy. Please try again later.' });
+  }
+}
 
+function getRandomBooks(res) {
   const keywords = Object.keys(genres);
-  const randomNum = Math.floor(Math.random() * keywords.length);
-
-  const randomKeyword = keywords[randomNum];
-
-  try {
-    const response = await axios.get(GOOGLE_BOOKS_BASE_URL, {
-      params: {
-        q: `${randomKeyword}`
-      }
-    })
-
-    return res.json(response.data);
-  } catch (err) {
-    if (err.response) {
-      console.error("Data: ", err.response.data);
-      console.error("Status: ", err.response.status);
-    }
-  }
+  const genre = keywords[Math.floor(Math.random() * keywords.length)];
+  return sendSubjectBooks(genre, res, true);
 }
 
-async function getTitleName(query, res, page) {
-  try {
-    const response = await axios.get(GOOGLE_BOOKS_BASE_URL, {
-      params: {
-        q: `intitle:${query}`,
-        key: apikey,
-        maxResults: 10,
-        startIndex: (page - 1) * 10
-      }
-    })
-
-    return res.json(response.data);
-    // return res.send("<h1>HELLO from server </h1>")
-
-  } catch (err) {
-    if (err.response) {
-      console.error('Status :', err.response.status)
-      console.error('Data :', err.response.data);
-    }
-    res.status(500).json({ error: "FAILED TO FETCH DATA" });
-  }
+function getGenre(genre, res) {
+  return sendSubjectBooks(genre, res);
 }
 
-async function getGenre(genre, res) {
-  try {
-    const response = await axios.get(GOOGLE_BOOKS_BASE_URL, {
-      params: {
-        q: `subject:${genre}`,
-      }
-    });
-    console.log(process.env);
-    return res.json(response.data);
-  } catch (err) {
-    if (err.response) {
-      console.error("Status: ", err.response.status)
-      console.error("Data: ", err.response.data)
-    }
-    res.status(500).json({ error: err.message });
-  }
-}
-
-module.exports = { getTitleByAuthor, getTitleName, getTitleAndAuthor, getQuotes, getGenre, getRandomBooks, fetchFromUrl }
+module.exports = { getTitleByAuthor, getTitleName, getTitleAndAuthor, getQuotes, getGenre, getRandomBooks };

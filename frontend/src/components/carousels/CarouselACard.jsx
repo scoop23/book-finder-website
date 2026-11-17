@@ -5,8 +5,8 @@ import gsap from 'gsap';
 
 const CarouselACard = forwardRef(({ data }, ref) => {
   const [titleRec, setTitleRect] = useState({ top: 0, left: 0 })
-  const { smallThumbnail } = data.volumeInfo?.imageLinks || book_empty;
-  const title = data.volumeInfo.title;
+  const smallThumbnail = data.cover_i ? `https://covers.openlibrary.org/b/id/${data.cover_i}-M.jpg` : book_empty;
+  const title = data.title;
   const [isHovering, setIsHovering] = useState(false);
   const rectTitleContainer = useRef();
   const titleMessageRef = useRef();

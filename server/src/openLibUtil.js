@@ -1,9 +1,7 @@
 const axios = require("axios")
 require('dotenv').config();
-const { fetchFromUrl } = require('./util.js');
-const { response } = require("express");
 
-const openLibUrl = process.env.OPEN_LIBRARY_URL;
+const openLibUrl = process.env.OPEN_LIBRARY_URL || "https://openlibrary.org";
 const myEmail = process.env.MY_EMAIL;
 
 const axiosBase = axios.create({
@@ -17,15 +15,26 @@ const axiosBase = axios.create({
 
 const myCache = new Map();
 
+async function searchBooks(params) {
+  const cacheKey = JSON.stringify(params);
+  if (myCache.has(cacheKey)) return myCache.get(cacheKey);
+  // Share in-flight requests as well as successful results.
+  const request = axiosBase.get('/search.json', { params }).then(response => response.data);
+  myCache.set(cacheKey, request);
+  try {
+    const data = await request;
+    setTimeout(() => myCache.delete(cacheKey), 5 * 60 * 1000).unref();
+    return data;
+  } catch (error) {
+    myCache.delete(cacheKey);
+    throw error;
+  }
+}
+
 async function getBookFromSearch(req, res, search) {
-  const cacheKey = `${search.type}|${search.q}|${search.page}`; // bind the page and the title/query
   const limit = 30;
   try {
-    if (myCache.has(cacheKey)) {
-      return res.json(myCache.get(cacheKey));
-    }
-
-    const params = { page: search.page, limit };
+    const params = { page: Math.max(1, parseInt(search.page, 10) || 1), limit };
 
     switch (search.type) {
       case "title":
@@ -42,12 +51,7 @@ async function getBookFromSearch(req, res, search) {
         return res.status(400).json({ error: "Invalid search type" });
     };
 
-    const responseData = await axiosBase.get("/search.json", { params }) // binds the /search.json in to the url
-
-    myCache.set(cacheKey, responseData.data); // store in cache
-
-    setTimeout(() => myCache.delete(cacheKey), 5 * 60 * 1000); // delete after 5 mins?
-    return res.send(responseData.data);
+    return res.send(await searchBooks(params));
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
@@ -80,4 +84,4 @@ async function getAuthors(req, res) {
 }
 
 
-module.exports = { getBookFromSearch, getWork, getAuthors };
+module.exports = { getBookFromSearch, getWork, getAuthors, searchBooks };

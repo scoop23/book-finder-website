@@ -6,20 +6,21 @@ export default function useFetch(fetchFunction){
   const [error, setError] = useState(null);
   
   useEffect(() => {
+    let active = true;
+    setIsLoading(true);
+    setError(null);
     async function fetchData() {
       try {
         const data = await fetchFunction();
-        setData(data);
+        if (active) setData(data);
       } catch(err) {
-        console.error("Status " , err.response.status);
-        if(err.response) {
-          setError(err.response);
-        }
+        if (active) setError(err);
       } finally {
-        setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     }
     fetchData();
+    return () => { active = false; };
   }, [fetchFunction]);
   
   return { data , isLoading, error };

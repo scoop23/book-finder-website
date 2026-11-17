@@ -19,8 +19,8 @@ const CarouselB = ({ state, dispatch }) => {
   const carouselCardRef = useRef([]); // created an array of refs because a single ref can only store 1 dom node, and base on the index State it will pass in the right ref for the carouselCard, so that each card can have a refs. and in turn will have access to the individual DOM
 
   useEffect(() => {
-    if (state.genreData.items) {
-      const temp = state.genreData.items.slice(0, 6);
+    if (state.genreData.docs) {
+      const temp = state.genreData.docs.slice(0, 6);
       setGenreData(temp);
       // setRemainData(state.genreData.items.slice(7));
     }

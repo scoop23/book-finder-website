@@ -6,7 +6,9 @@ import TablerArrowBadgeRightFilled from '../ui/arrow-badge-right-filled.jsx'
 
 
 const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} , ref) => {
-  const { imageLinks, title, description, categories} = data?.volumeInfo || [];
+  const { title, subject: categories, author_name, cover_i } = data || {};
+  const cover = cover_i ? `https://covers.openlibrary.org/b/id/${cover_i}-M.jpg` : bookImage;
+  const description = author_name?.length ? `By ${author_name.join(', ')}` : 'Author information unavailable.';
   const seeMoreBtnRef = useRef();
   const iconRef = useRef();
 
@@ -52,7 +54,7 @@ const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} ,
         <div className='flex'></div>
         
         <div className='flex flex-row content-wrapper gap-4 p-2 pb-2 max-h-full'>
-          <img className='rounded-2xl select-none ' style={{ width : '128px', height : '196px' }} src={imageLinks?.smallThumbnail || bookImage}></img> {/* 128x196 or 210 */}
+          <img className='rounded-2xl select-none ' style={{ width : '128px', height : '196px' }} src={cover}></img> {/* 128x196 or 210 */}
           <div className='content-info flex flex-col items-start overflow-hidden justify-between w-full h-full'>
 
             <div className='content-title-description-wrapper flex flex-col gap-2 w-full'>
@@ -64,7 +66,7 @@ const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} ,
                   </p>
 
                   <div className='flex'>
-                    <GenreTags genre={categories}/>
+                    <GenreTags genre={categories?.slice(0, 1)}/>
                   </div>
                 </div>
                 

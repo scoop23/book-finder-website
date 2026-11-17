@@ -24,7 +24,7 @@ const CarouselA = ({ state }) => {
   useEffect(() => {
     try {
       if (state.carouselAData) {
-        const firstSixBooks = state.carouselAData?.items.slice(0, 6);
+        const firstSixBooks = state.carouselAData?.docs?.slice(0, 6) || [];
         setCarouselData(firstSixBooks);
       }
     } catch (err) {
