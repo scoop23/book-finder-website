@@ -1,12 +1,11 @@
 // .. MAIN 
-import { Suspense, useCallback, useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import "../App.css";
 import {
   fetchQuotes,
   getGenre,
   fetchRandomBook
 } from "@/api/AccessToApi.jsx";
-import useFetch from "@/hooks/useFetch.jsx";
 // TODO: CREATE A STATE FOR A GENRE AND THEN CREATE A GET ROUTE ON THE PROXY BACKEND
 // TODO: WILL ADD A LANDING/START PAGE?
 import { BookSearchContext } from "../context/BookSearchContext.jsx";
@@ -23,9 +22,21 @@ const BookSearchContainer = ({ children }) => {
     refetchOnWindowFocus: false,
   });
 
-  const { data: randomBookData } = useFetch(fetchRandomBook);
-  const fetchGenre = useCallback(() => getGenre(state.genreTag), [state.genreTag]);
-  const { data: genreData } = useFetch(fetchGenre);
+  const genre = Array.isArray(state.genreTag) ? state.genreTag.join(' ') : state.genreTag;
+  const randomBooks = useQuery({
+    queryKey: ['discoveryBooks'],
+    queryFn: fetchRandomBook,
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnWindowFocus: false,
+  });
+  const genreBooks = useQuery({
+    queryKey: ['genreBooks', genre.toLowerCase()],
+    queryFn: () => getGenre(genre),
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnWindowFocus: false,
+  });
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => { // this runs once. after mount.
@@ -39,9 +50,21 @@ const BookSearchContainer = ({ children }) => {
 
   useEffect(() => {
     if (quoteData.data) dispatch({ type: "SET_QUOTE_DATA", payload: quoteData.data });
-    if (randomBookData) dispatch({ type: "SET_CAROUSELA_DATA", payload: randomBookData });
-    if (genreData) dispatch({ type: "SET_GENRE_DATA", payload: genreData });
-  }, [quoteData.data, randomBookData, genreData, dispatch]);
+  }, [quoteData.data, dispatch]);
+
+  useEffect(() => {
+    dispatch({ type: 'SET_CAROUSELA_DATA', payload: randomBooks.data || { docs: [] } });
+    dispatch({ type: 'SET_CAROUSEL_REQUESTS', payload: {
+      carouselARequest: { isLoading: randomBooks.isFetching, error: randomBooks.error, retry: randomBooks.refetch },
+    } });
+  }, [randomBooks.data, randomBooks.isFetching, randomBooks.error, randomBooks.refetch, dispatch]);
+
+  useEffect(() => {
+    dispatch({ type: 'SET_GENRE_DATA', payload: genreBooks.data || { docs: [] } });
+    dispatch({ type: 'SET_CAROUSEL_REQUESTS', payload: {
+      genreRequest: { isLoading: genreBooks.isFetching, error: genreBooks.error, retry: genreBooks.refetch },
+    } });
+  }, [genreBooks.data, genreBooks.isFetching, genreBooks.error, genreBooks.refetch, dispatch]);
 
   // debouncing
   // fetchBookByAuthor(apiKey, searchText);

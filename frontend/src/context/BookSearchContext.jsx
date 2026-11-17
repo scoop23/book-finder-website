@@ -15,6 +15,8 @@ const BookSearchProvider = ({ children }) => {
     genreData : [],
     genreTag : "Fiction", // default to fiction
     carouselAData : [],
+    carouselARequest: { isLoading: true },
+    genreRequest: { isLoading: true },
     randomBook : null
   };
 
@@ -32,6 +34,7 @@ const BookSearchProvider = ({ children }) => {
       case "SET_GENRE_DATA" : { return {...state, genreData : action.payload}; }
       case "SET_GENRE" : { return {...state , genreTag : action.payload}; }
       case "SET_CAROUSELA_DATA" : { return {...state , carouselAData : action.payload};}
+      case "SET_CAROUSEL_REQUESTS": { return { ...state, ...action.payload }; }
       case "SET_RANDOM_BOOK" : { return {...state , randomBook : action.payload}; }
       default : return state
     }

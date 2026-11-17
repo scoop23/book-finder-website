@@ -4,7 +4,7 @@ import CodexDotCircle from "../icons/CodexDotCircle.jsx";
 import gsap from 'gsap';
 import genres from "../../../../shared/constants/genres.json";
 import { toHex } from "../../../../shared/constants/genres.jsx";
-import Loading from "../Loading.jsx";
+import CarouselStatus from './CarouselStatus';
 import CarouselGenres from "./CarouselGenres.jsx";
 
 const CarouselB = ({ state, dispatch }) => {
@@ -12,6 +12,7 @@ const CarouselB = ({ state, dispatch }) => {
   const [genreColor, setGenreColor] = useState('bg-[#2ab50b]');
   const carouselSlider = useRef();
   const [genreData, setGenreData] = useState([]);
+  const request = state.genreRequest;
   // const [remainData , setRemainData] = useState([]);
   const clearID = useRef(null);
 
@@ -19,6 +20,8 @@ const CarouselB = ({ state, dispatch }) => {
   const carouselCardRef = useRef([]); // created an array of refs because a single ref can only store 1 dom node, and base on the index State it will pass in the right ref for the carouselCard, so that each card can have a refs. and in turn will have access to the individual DOM
 
   useEffect(() => {
+    setIndex(0);
+    if (carouselSlider.current) gsap.set(carouselSlider.current, { x: 25 });
     if (state.genreData.docs) {
       const temp = state.genreData.docs.slice(0, 6);
       setGenreData(temp);
@@ -131,7 +134,7 @@ const CarouselB = ({ state, dispatch }) => {
             }}> {/* moved constants to  */}
 
               {
-                genreData ? (
+                !request.isLoading && !request.error && genreData.length > 0 ? (
                   <div
                     className={`flex carouselB-main`}
                     ref={carouselSlider}
@@ -153,7 +156,7 @@ const CarouselB = ({ state, dispatch }) => {
                   </div>
                 ) : (
                   <div className="w-full h-full">
-                    <Loading />
+                    <CarouselStatus request={request} variant="details" emptyMessage="No books found for this genre. Try another genre." />
                   </div>
                 )
               }

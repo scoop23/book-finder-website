@@ -18,7 +18,7 @@ function loadModule(file, dependencies) {
   return sandbox.module.exports;
 }
 
-function setup(get) {
+function setup(get, genres = { fiction: '' }) {
   const openLibrary = loadModule('openLibUtil.js', {
     axios: { create: options => {
       assert.equal(options.baseURL, 'https://openlibrary.org');
@@ -28,7 +28,7 @@ function setup(get) {
   });
   const util = loadModule('util.js', {
     axios: {},
-    '../../shared/constants/genres.json': { fiction: '' },
+    '../../shared/constants/genres.json': genres,
     './openLibUtil': openLibrary,
   });
   return { ...openLibrary, ...util };
@@ -106,4 +106,28 @@ test('older title and author endpoints use native search results and page one by
   assert.equal(calls[0].page, 1);
   assert.equal(calls[1].author, 'An author');
   assert.equal(calls[1].page, 2);
+});
+
+test('empty discovery subjects fall back to fiction', async () => {
+  const subjects = [];
+  const api = setup(async (url, { params }) => {
+    subjects.push(params.subject);
+    return { data: { docs: params.subject === 'fiction' ? [{ title: 'Fallback book' }] : [] } };
+  }, { 'unmatched subject': '' });
+  const res = response();
+  await api.getRandomBooks(res);
+  assert.deepEqual(subjects, ['unmatched subject', 'fiction']);
+  assert.equal(res.data.docs[0].title, 'Fallback book');
+});
+
+test('empty selected genres stay empty rather than showing a different genre', async () => {
+  let calls = 0;
+  const api = setup(async () => {
+    calls++;
+    return { data: { docs: [] } };
+  });
+  const res = response();
+  await api.getGenre('unmatched subject', res);
+  assert.equal(res.data.docs.length, 0);
+  assert.equal(calls, 1);
 });

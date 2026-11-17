@@ -32,7 +32,12 @@ async function sendSubjectBooks(genre, res, random = false) {
       fields: 'key,title,author_name,cover_i,cover_edition_key,first_publish_year,subject,language',
       ...(random ? { sort: 'random' } : {}),
     };
-    return res.json(await searchBooks(params));
+    let data = await searchBooks(params);
+    // Discovery can use any subject; selected genre requests must stay on that genre.
+    if (random && !data.docs?.length && params.subject !== 'fiction') {
+      data = await searchBooks({ ...params, subject: 'fiction' });
+    }
+    return res.json(data);
   } catch (error) {
     const status = error.response?.status === 429 ? 429 : 502;
     return res.status(status).json({ error: 'Open Library is unavailable or busy. Please try again later.' });

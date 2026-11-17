@@ -4,7 +4,7 @@ import { IoIosArrowBack } from "react-icons/io";
 import { MaterialSymbolsArrowCircleLeftRounded } from "../icons/MaterialSymbolsArrowCircleLeftRounded";
 import { MaterialSymbolsArrowCircleRight } from "../icons/MaterialSymbolsArrowCircleRight";
 import gsap from "gsap";
-import slideData from "../slideDemo.json";
+import CarouselStatus from './CarouselStatus';
 import CSSPlugin from "gsap/CSSPlugin";
 import CarouselACard from "./CarouselACard";
 
@@ -12,28 +12,19 @@ gsap.registerPlugin(CSSPlugin);
 
 const CarouselA = ({ state }) => {
   const [index, setIndex] = useState(0);
-  const [slides] = useState(slideData.slideData);
   const rightIcon = useRef();
   const leftIcon = useRef();
   const carRef = useRef();
   const sliderRef = useRef();
   const [isHovering, setIsHovering] = useState(false);
   const titleRefArray = useRef([]);
-  const [carouselData, setCarouselData] = useState();
+  const carouselData = state.carouselAData?.docs?.slice(0, 6) || [];
+  const request = state.carouselARequest;
 
   useEffect(() => {
-    try {
-      if (state.carouselAData) {
-        const firstSixBooks = state.carouselAData?.docs?.slice(0, 6) || [];
-        setCarouselData(firstSixBooks);
-      }
-    } catch (err) {
-      if (err.response) {
-        console.error("Data: ", err.response.data);
-        console.error("Status: ", err.response.status);
-      }
-    }
-  }, [state.carouselAData])
+    setIndex(0);
+    if (sliderRef.current) gsap.set(sliderRef.current, { x: 0 });
+  }, [state.carouselAData, request.isLoading, request.error])
 
   function prevMove() {
     if (index > 0) {
@@ -42,7 +33,7 @@ const CarouselA = ({ state }) => {
   }
 
   function nextMove() {
-    if (index < slides.length - 3) {
+    if (index < Math.max(0, carouselData.length - 3)) {
       setIndex((prev) => prev + 1);
     }
   }
@@ -123,7 +114,7 @@ const CarouselA = ({ state }) => {
         <div className="carousel max-w-[470px] h-[400px] flex flex-row gap-2 justify-center items-center">
           <div className="inner-carousel-wrapper flex flex-col justify-center items-center gap-4 w-[480px]">
             <span className="text-[14px] p-3.5 rounded-2xl text-[#c9a96e]">
-              Top Popular Books
+              Discover Books
             </span>
             <div
               className="carousel flex flex-row items-center w-[480px] h-[270px] bg-zinc-900 rounded-2xl p-1.5 border-white/[0.06] border-1"
@@ -146,7 +137,9 @@ const CarouselA = ({ state }) => {
                   {/* CARDS */}
 
                   {
-                    carouselData?.map((data, index) => (
+                    request.isLoading || request.error || !carouselData.length ? (
+                      <CarouselStatus request={request} emptyMessage="No books available right now." />
+                    ) : carouselData.map((data, index) => (
                       <div key={index}>
                         <CarouselACard
                           data={data}
