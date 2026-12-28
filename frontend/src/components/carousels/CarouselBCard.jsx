@@ -78,7 +78,7 @@ const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} ,
 
             <div className=' w-full h-[100px] flex items-end justify-end p-2'> 
               <button className='rounded-2xl flex justify-center gap-2 items-center'>
-                <div className='bg-amber-50 flex rounded-2xl justify-center items-center cursor-pointer ' ref={seeMoreBtnRef} style={{ transition : 'width 0.3 ease' , height : "35px" , width : "100px"}} onMouseEnter={onHover} onMouseLeave={offHover}>
+                <div className='bg-secondary-amberLike flex rounded-2xl justify-center items-center cursor-pointer ' ref={seeMoreBtnRef} style={{ transition : 'width 0.3 ease' , height : "35px" , width : "100px"}} onMouseEnter={onHover} onMouseLeave={offHover}>
                   <div className='text-black text-[12px] rounded-2xl self-center cursor-pointer flex items-center justify-center p-2'>
                     See more.
                   </div>

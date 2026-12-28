@@ -10,24 +10,35 @@
 }
 
 :root {
+  --library-bg: #101014;
+  --library-surface: #19191f;
+  --library-raised: #24222b;
+  --library-text: #e8e4dc;
+  --library-muted: #b0aaa0;
+  --library-gold: #c9a96e;
+  --library-gold-hover: #dbbf87;
+  --library-border: #39343e;
+  --library-paper: #eee5d5;
+  --library-ink: #302b27;
+  --mycolor-bg: var(--library-bg);
   --font-monday: 'Monday Feelings';
   --font-fasthin : "Fasthin";
   height: 100%;
   --color-base:    oklch(52.711% 0.02051 278.712); /* medium lavender gray */
   --color-dark:    oklch(38.737% 0.00338 286.054); /* darker muted lavender */
   /* --color-darker:  oklch(17.853% 0.00409 285.914); /* near-deep lavender gray */ 
-  --color-darker : #22222e;
+  --color-darker : var(--library-raised);
   --color-light:   oklch(0.65 0.05 280); /* softer pale lavender */
-  --color-lighter: oklch(100% 0.00011 271.152); /* very light lavender gray */
+  --color-lighter: var(--library-text);
   /* --color-mybg: oklch(27.274% 0.00003 271.152); */
-  --color-mybg: #10101a;
-  --color-border-darker: oklch();
+  --color-mybg: var(--library-bg);
+  --color-border-darker: var(--library-border);
 }
 .blob-group > div {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #22222e;
+  background: var(--library-raised);
 }
 
 @font-face {
@@ -87,7 +98,7 @@
   --color-primary-goldenbrown: #A16D19;
   --color-primary-liver: #544B50;
   --color-secondary-amberLike: #c9a96e;
-  --color-primary-book : #;
+  --color-primary-book : #c9a96e;
 
 
   --inset-shadow-1 : inset 0 1px 1px 0 #ffffff30;
@@ -95,6 +106,7 @@
 
 body{
   background-color:  var(--color-mybg);
+  color: var(--library-text);
   font-family: Inter;
   /* transition: 1s all; */
 }
@@ -157,24 +169,24 @@ body{
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: var(--library-bg);
+  --foreground: var(--library-text);
+  --card: var(--library-surface);
+  --card-foreground: var(--library-text);
+  --popover: var(--library-raised);
+  --popover-foreground: var(--library-text);
+  --primary: var(--library-gold);
+  --primary-foreground: var(--library-bg);
+  --secondary: var(--library-raised);
+  --secondary-foreground: var(--library-text);
+  --muted: var(--library-raised);
+  --muted-foreground: var(--library-muted);
+  --accent: #342e25;
+  --accent-foreground: var(--library-gold-hover);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: var(--library-border);
+  --input: var(--library-border);
+  --ring: var(--library-gold);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -285,6 +297,46 @@ body{
   }
 }
 
+/* Library surfaces share one palette while components retain their motion. */
+.main-page .card { border-color: var(--library-border); }
+.main-bookcard-content .content-container {
+  background-color: var(--library-surface);
+  color: var(--library-text);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 20%);
+}
+.main-bookcard-content .blob-group > div { background-color: var(--library-surface); }
+.main-bookcard-content .sub-content { background-color: var(--library-raised); }
+.main-bookcard-content img { border-color: var(--library-border); }
+.carousel-wrapper .carousel, .carousel-b, .quotes-inner, .surprise-me {
+  background-color: var(--library-surface); border-color: var(--library-border);
+}
+.carousel-b .bar { background-color: var(--library-surface); }
+.carouselB-card { background-color: var(--library-raised); color: var(--library-text); border: 1px solid var(--library-border); }
+.carouselB-card .title, .the-quote { color: var(--library-text); }
+.author-name { color: var(--library-gold); }
+.genre-tag { background: var(--library-raised); color: var(--library-muted); border: 1px solid var(--library-border); }
+.genre-tag[aria-pressed="true"] { background: #342e25; color: var(--library-gold-hover); border-color: var(--library-gold); }
+.search-bar-wrapper .home-button, .search-bar-wrapper .search-title, .search-bar-wrapper .search-author {
+  border-color: var(--library-border); color: var(--library-gold-hover);
+}
+.search-bar-wrapper .home-button:hover, .search-bar-wrapper .search-title:hover,
+.search-bar-wrapper .search-author:hover, .search-bar-wrapper .bg-secondary-amberLike {
+  background-color: var(--library-gold); color: var(--library-bg);
+}
+.search-bar-wrapper .search-author-input { border: 1px solid var(--library-border); color: var(--library-text); }
+.search-author-input input { color: var(--library-text); }
+.search-author-input input::placeholder { color: var(--library-muted); }
+.book-content { background-color: var(--library-paper); color: var(--library-ink); border: 1px solid #d2c4ae; }
+.book-content .title-description > p { color: #62574b; }
+.book-content .genre-btn { background-color: #ded2bd; color: #514333; border-radius: 6px; }
+.book-content .subjects > button { border-color: #a48a60; color: #514333; }
+.modal-content .long-buttons { background-color: var(--library-paper); color: var(--library-ink); border: 1px solid #d2c4ae; }
+.modal-content .long-buttons:hover { background-color: #ded2bd; border-color: #a48a60; }
+.modal-content a { color: #785524; }
+.book-content .bg-secondary-amberLike { color: var(--library-ink); }
+.authors { background-color: var(--library-paper); color: var(--library-ink); }
+:where(button, a, input, [role="button"]):focus-visible { outline: 2px solid var(--library-gold-hover); outline-offset: 4px; }
+
 .carousel-loading {
   display: flex;
   align-items: center;
@@ -307,7 +359,7 @@ body{
   position: relative;
   overflow: hidden;
   border-radius: 6px;
-  background: #29292f;
+  background: var(--library-raised);
 }
 
 .carousel-skeleton::after {

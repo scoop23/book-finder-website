@@ -72,7 +72,7 @@ const SearchAuthor = forwardRef(({ dispatch, setClickedSearchAuthor, clickedSear
   return (
     <div className='search-author-input h-[70px] rounded-[6px] items-center justify-center flex p-4 font-inter w-[174.41px] opacity-0'
       style={{
-        background: "linear-gradient(135deg, #191920 20%, #7412c9 100%)",
+        background: "linear-gradient(135deg, var(--library-surface), var(--library-raised))",
         minHeight: "38px",
         padding: "20px",
       }}

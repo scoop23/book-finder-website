@@ -15,7 +15,7 @@ const DivActionButton = ({ hover, setIsHovering }) => {
         filter: "url(#goo)",
         position: "absolute",
         inset: 0,
-        background: "#22222e",
+        background: "var(--library-surface)",
         borderRadius: 16,
         zIndex: -10,
       }}>

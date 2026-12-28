@@ -1,8 +1,12 @@
 import { toHex } from "../../../../shared/constants/genres.jsx";
 import { useRef } from "react";
 import gsap from "gsap";
+import { useContext } from 'react';
+import { BookSearchContext } from '../../context/BookSearchContext';
 
 const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
+  const { state } = useContext(BookSearchContext);
+  const selectedGenre = (Array.isArray(state.genreTag) ? state.genreTag.join(' ') : state.genreTag).toLowerCase();
   const arrGenreCardRef = useRef([]);
   const myGenres = Object.keys(genres) // get keys
   const availableGenres = myGenres.slice(0, 5); // get 6 genres
@@ -18,21 +22,13 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
   }) // capitalize
 
   function genreClick(genre) {
-    let temp = ''
-    let modGenre = ''
-    if (Array.isArray(genre)) {
-      temp = genre.join(' ');
-      modGenre = temp.toLowerCase();
-    } else {
-      modGenre = genre.toLowerCase();
-    }
-    const genreColorHex = genres[modGenre]; // get the color
+    const genreColorHex = 'bg-[#c9a96e]';
     setGenreColor(genreColorHex);
     dispatch({ type: "SET_GENRE", payload: genre });
   }
 
   function onHover(index, theGenre) {
-    let hexColor = toHex(genres[theGenre]);
+    let hexColor = toHex('bg-[#c9a96e]');
     hexColor = hexColor.toLowerCase();
     if (arrGenreCardRef.current[index]) {
       gsap.to(arrGenreCardRef.current[index], {
@@ -45,14 +41,14 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
   }
 
   function offHover(index, theGenre) {
-    let hexColor = toHex(genres[theGenre]);
+    let hexColor = toHex('bg-[#c9a96e]');
     hexColor = hexColor.toLowerCase();
     if (arrGenreCardRef.current[index]) {
       gsap.to(arrGenreCardRef.current[index], {
         duration: 0.6,
         y: 0,
         boxShadow: `0px 0px 0px 0px ${hexColor}`,
-        border: "none"
+        borderColor: selectedGenre === theGenre ? '#c9a96e' : '#39343e'
       })
     }
   }
@@ -71,6 +67,15 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
 
     return (
       <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={selectedGenre === lowerCasedGenre}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            genreClick(genre);
+          }
+        }}
         className={`genre-tag w-[80px] h-[24px] rounded-[6px] font-light bg-zinc-900 text-white cursor-pointer px-2 py-3.5 text-[12px] text-center flex justify-center items-center font-inter`}
         onClick={() => genreClick(genre)}
         ref={(el) => (arrGenreCardRef.current[index] = el)}

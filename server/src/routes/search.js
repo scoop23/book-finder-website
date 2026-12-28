@@ -25,7 +25,7 @@ router.get("/title", async (req, res) => {
 
 router.get("/OLtitle", async (req, res) => {
   const query = req.query.q;
-  const page = parseInt(req.query.page);
+  const page = parseInt(req.query.page)
   await getBookFromTitle(query, res, page);
 })
 

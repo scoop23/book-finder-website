@@ -10,7 +10,7 @@ const Recommendations = ({ recommendationData }) => {
           <motion.div
             layout
             key={n}
-            className="h-[250px] w-[350px] bg-white rounded-2xl animate-pulse"
+            className="h-[250px] w-[350px] bg-[var(--library-paper)] text-[var(--library-ink)] border border-[#d2c4ae] rounded-2xl animate-pulse"
           >
           </motion.div>
         ))}

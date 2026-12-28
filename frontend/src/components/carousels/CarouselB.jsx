@@ -9,7 +9,7 @@ import CarouselGenres from "./CarouselGenres.jsx";
 
 const CarouselB = ({ state, dispatch }) => {
   const [index, setIndex] = useState(0);
-  const [genreColor, setGenreColor] = useState('bg-[#2ab50b]');
+  const [genreColor, setGenreColor] = useState('bg-[#c9a96e]');
   const carouselSlider = useRef();
   const [genreData, setGenreData] = useState([]);
   const request = state.genreRequest;

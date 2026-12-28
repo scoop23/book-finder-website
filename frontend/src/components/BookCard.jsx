@@ -143,8 +143,8 @@ const BookCard = forwardRef(({ isBookModal, setIsBookModal, bookData, OnHover, o
 
             <div className="content-info flex flex-col justify-between text-sm w-full overflow-hidden">
               {/* will make authors a dropdown button or a hover then the user will see all the author/s */}
-              <span className="title text-[var(--color-lighter)] font-bold line-clamp-2 break-words">{title}</span>
-              <div className="text-xs text-white  flex flex-col">
+              <span className="title text-[var(--library-text)] font-bold line-clamp-2 break-words">{title}</span>
+              <div className="text-xs text-[var(--library-muted)] flex flex-col">
                 Authors:
                 {author_name ? (
                   <div className='flex flex-col '>
@@ -153,7 +153,7 @@ const BookCard = forwardRef(({ isBookModal, setIsBookModal, bookData, OnHover, o
                         <div className='flex flex-col'>
                           {author_name.slice(0, 3).join(",")}
                           <button className='text-blue flex'>
-                            <a href='#' className='text-blue-500'>
+                            <a href='#' className='text-[var(--library-gold)] underline'>
                               See More Contributors.
                             </a>
                           </button>
@@ -173,7 +173,7 @@ const BookCard = forwardRef(({ isBookModal, setIsBookModal, bookData, OnHover, o
                   </div>
                 )}
               </div>
-              <div className="text-xs text-white ">Published: {first_publish_year || 'N/A'}</div>
+              <div className="text-xs text-[var(--library-muted)]">Published: {first_publish_year || 'N/A'}</div>
             </div>
           </div>
 
@@ -181,7 +181,7 @@ const BookCard = forwardRef(({ isBookModal, setIsBookModal, bookData, OnHover, o
           <div style={{
             // boxShadow: 'inset 0 1px 3px #00000030 ,inset 0 2px 4px #00000030'
           }} className="sub-content w-full h-[110px] bg-opacity-40 rounded-2xl p-2 overflow-hidden">
-            <p className=" text-xs text-[var(--color-lighter)] line-clamp-4 break-words">
+            <p className="text-xs text-[var(--library-muted)] line-clamp-4 break-words">
               {description || 'No description available.'}
             </p>
           </div>

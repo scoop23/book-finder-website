@@ -1,6 +1,4 @@
 import React from 'react'
-import genres from '../../../shared/constants/genres.json';
-import { toHex } from '../../../shared/constants/genres';
 
 const GenreTags = ({ genre }) => { // genre is an array of subjects/genre
   const genreArray = Array.isArray(genre) ? genre : typeof (genre) === 'string' ? [genre] : []
@@ -12,11 +10,8 @@ const GenreTags = ({ genre }) => { // genre is an array of subjects/genre
           genreArray.map((genreName, index) => {
             let genreBuffer = undefined;
             const lowerCasedGenre = genreName?.toLowerCase();
-            const tagStyle = genres[lowerCasedGenre] || "#212129";
-            let styleHex;
-            if (tagStyle) {
-              styleHex = toHex(tagStyle) || "#212129";
-            }
+            const tagStyle = 'border border-[var(--library-border)]';
+            const styleHex = '#342e25';
 
             if (genreName.length > 30) {
               genreBuffer = "Genre Too long";
@@ -25,14 +20,14 @@ const GenreTags = ({ genre }) => { // genre is an array of subjects/genre
             return genreBuffer ? (
               <div key={index} className={`${lowerCasedGenre}-tag ${tagStyle} rounded-2xl p-7  px-3 text-[13px] max-h-[45px] shadow-custom4-first-content text-center flex items-center`} style={{
                 backgroundColor: `${styleHex}`,
-                color: 'white'
+                color: 'var(--library-gold-hover)'
               }}>
                 {genreBuffer}
               </div>
             ) : (
               <div key={index} className={`${lowerCasedGenre}-tag ${tagStyle} rounded-2xl p-5 px-4 text-[12px] max-h-[50px] shadow-custom4-first-content text-center flex items-center`} style={{
                 backgroundColor: `${styleHex}`,
-                color: 'white'
+                color: 'var(--library-gold-hover)'
               }}>
                 {genreName}
               </div>
