@@ -1,7 +1,7 @@
 // BookmarkButton.jsx
 import React, { useState } from "react";
 
-const BookmarkButton = ({ fill = "white", size = 24, clickAnimation, ...props }) => {
+const BookmarkButton = ({ fill = "var(--library-text)", size = 24, clickAnimation, ...props }) => {
   const [isBookmarked, setIsBookmarked] = useState(false);
 
   function onBookmark() {

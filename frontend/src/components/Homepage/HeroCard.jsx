@@ -30,47 +30,43 @@ export function HeroCard() {
       <DecoDots />
 
       <div
-        className="relative rounded-[18px] border border-white/[0.06] overflow-hidden flex flex-col justify-end p-9"
+        className="relative rounded-[18px] border border-library-border bg-library-surface overflow-hidden flex flex-col justify-end p-9"
         style={{
-          background: "linear-gradient(135deg, #191920 0%, #1e1a2e 100%)",
           gridColumn: "1",
           gridRow: "1",
           minHeight: "280px",
         }}
       >
-        <p className="text-[11px] font-medium tracking-[2px] uppercase text-[#c9a96e] mb-3">
+        <p className="text-[11px] font-medium tracking-[2px] uppercase text-library-gold-hover mb-3">
           Your reading universe
         </p>
 
         <h1
-          className="text-[38px] leading-[1.15] font-bold text-[#e8e4dc] mb-3"
+          className="text-[38px] leading-[1.15] font-bold text-library-text mb-3"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
           Find your next
           <br />
-          <em className="text-[#c9a96e] not-italic" style={{ fontStyle: "italic" }}>
+          <em className="text-library-gold-hover not-italic" style={{ fontStyle: "italic" }}>
             great read
           </em>
         </h1>
 
-        <p className="text-[14px] text-[rgba(232,228,220,0.5)] leading-[1.7] max-w-[340px] mb-6">
+        <p className="text-[14px] text-library-muted leading-[1.7] max-w-[340px] mb-6">
           Millions of books, curated shelves, and recommendations built around how you actually read.
         </p>
 
-        <div className="flex bg-white/[0.07] border border-white/10 rounded-[10px] overflow-hidden max-w-[400px]">
+        <div className="flex bg-library-raised border border-library-border rounded-[10px] overflow-hidden max-w-[400px]">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, author, or ISBN…"
-            className="flex-1 bg-transparent border-none outline-none px-4 py-3 text-[14px] text-[#e8e4dc] placeholder-[rgba(232,228,220,0.3)]"
+            className="flex-1 bg-transparent border-none outline-none px-4 py-3 text-[14px] text-library-text placeholder:text-library-muted"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           />
           <button
-            className="px-[18px] text-[16px] cursor-pointer transition-colors duration-200"
-            style={{ background: "#c9a96e", color: "#0f0f12", border: "none" }}
-            onMouseEnter={(e) => (e.target.style.background = "#dbbf87")}
-            onMouseLeave={(e) => (e.target.style.background = "#c9a96e")}
+            className="px-[18px] text-[16px] cursor-pointer transition-colors duration-200 bg-library-gold text-library-accent-fg border-none"
           >
             →
           </button>

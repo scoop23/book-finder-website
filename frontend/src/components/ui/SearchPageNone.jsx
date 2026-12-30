@@ -58,7 +58,7 @@ const SearchPageNone = () => {
   return (
     <div>
       {isActive && (
-        <button className='page-btn max-w-[110px] px-[15px] py-[10px] rounded-[65px] cursor-pointer hover:bg-gray-500 transition-all duration-250 text-center text-white bg-[#212129] shadow-custom4-first-content opacity-0' onClick={() => goBack()} ref={ButtonRef}>
+        <button className='page-btn max-w-[110px] px-[15px] py-[10px] rounded-[65px] cursor-pointer bg-library-surface text-library-text border border-library-border hover:bg-library-gold hover:text-library-accent-fg transition-all duration-250 text-center shadow-custom4-first-content opacity-0' onClick={() => goBack()} ref={ButtonRef}>
           Go Back
         </button>
       )}

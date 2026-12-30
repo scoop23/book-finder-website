@@ -17,6 +17,7 @@ import { library } from '@fortawesome/fontawesome-svg-core';
 import { faCoffee, faHome, faUser, faAngleLeft, faAngleRight, faHeart, faBookmark, faArrowRightToBracket } from '@fortawesome/free-solid-svg-icons';
 import HomePage from './pages/HomePage/index.jsx';
 import GooDefs from './components/ui/GooDefs.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 
 library.add(faCoffee, faHome, faUser, faAngleLeft, faAngleRight, faHeart, faBookmark, faArrowRightToBracket);
 
@@ -26,24 +27,26 @@ const App = () => {
   return (
     <>
       <QueryClientProvider client={queryClient}>
-        <GooDefs />
-        {/* AuthContext */}
-        <BookSearchProvider>
-          <BrowserRouter>
-            <Routes>
-              {/* preferebly BookSearchProvider here */}
-              <Route path='demo' element={<DemoPage />}></Route>
-              <Route path='home' element={<HomePage />}></Route>
-              <Route path='search' element={<SearchPage />}>
-                <Route index element={<MainPage />} />
-                <Route path='title' element={<TitlePageResults />}></Route>
-                <Route path='author' element={<AuthorPageResults />}></Route>
-                <Route path='title-author' element={<TitleAndAuthorPageResults />}></Route>
-                <Route path="book/:bookid" element={<BookDetailsPage />}></Route>
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </BookSearchProvider>
+        <ThemeProvider>
+          <GooDefs />
+          {/* AuthContext */}
+          <BookSearchProvider>
+            <BrowserRouter>
+              <Routes>
+                {/* preferebly BookSearchProvider here */}
+                <Route path='demo' element={<DemoPage />}></Route>
+                <Route path='home' element={<HomePage />}></Route>
+                <Route path='search' element={<SearchPage />}>
+                  <Route index element={<MainPage />} />
+                  <Route path='title' element={<TitlePageResults />}></Route>
+                  <Route path='author' element={<AuthorPageResults />}></Route>
+                  <Route path='title-author' element={<TitleAndAuthorPageResults />}></Route>
+                  <Route path="book/:bookid" element={<BookDetailsPage />}></Route>
+                </Route>
+              </Routes>
+            </BrowserRouter>
+          </BookSearchProvider>
+        </ThemeProvider>
       </QueryClientProvider>
     </>
   )

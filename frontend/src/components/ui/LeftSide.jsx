@@ -90,7 +90,7 @@ const LeftSide = ({ topOneBook }) => {
     // inner color : --color-base ?
     <div style={{ //  bg-[var(--color-darker)]
       boxShadow: 'inset 0 1px 3px #ffffff30, 0 2px 4px #00000030, 0 2px 5px #00000015'
-    }} className='sidebar py-1 font-inter text-2xl opacity-0 max-w-[620px] text-black relative rounded-2xl min-h-[420px] max-h-[420px] select-auto'
+    }} className='sidebar bg-library-surface border border-library-border py-1 font-inter text-2xl opacity-0 max-w-[620px] text-library-text relative rounded-2xl min-h-[420px] max-h-[420px] select-auto'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

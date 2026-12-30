@@ -112,7 +112,7 @@ const RightSide = ({ topTwoBook, topThreeBook }) => {
       >
         <div style={{ // bg-[var(--color-darker)]
           boxShadow: 'inset 0 1px 3px #ffffff30, 0 2px 4px #00000030, 0 2px 5px #00000015'
-        }} className='right-sidebar p-4 text-[100px] max-w-[620px] min-h-[200px] max-h-[200px]  rounded-2xl flex gap-2 opacity-0 relative'
+        }} className='right-sidebar bg-library-surface border border-library-border p-4 text-[100px] max-w-[620px] min-h-[200px] max-h-[200px] rounded-2xl flex gap-2 opacity-0 relative'
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           ref={rightSideRef}
@@ -133,7 +133,7 @@ const RightSide = ({ topTwoBook, topThreeBook }) => {
       >
         <div style={{ // bg-[var(--color-darker)]
           boxShadow: 'inset 0 1px 3px #ffffff30, 0 2px 4px #00000030, 0 2px 5px #00000015'
-        }} className='right-sidebar p-4 text-[100px] max-w-[620px] rounded-2xl flex gap-2 opacity-0 min-h-[200px] max-h-[200px] relative'
+        }} className='right-sidebar bg-library-surface border border-library-border p-4 text-[100px] max-w-[620px] rounded-2xl flex gap-2 opacity-0 min-h-[200px] max-h-[200px] relative'
           onMouseEnter={() => setIsSecondButtonHovered(true)}
           onMouseLeave={() => setIsSecondButtonHovered(false)}
         >

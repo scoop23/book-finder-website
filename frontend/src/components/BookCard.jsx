@@ -75,13 +75,13 @@ const BookCard = forwardRef(({ isBookModal, setIsBookModal, bookData, OnHover, o
   // console.log(workData)
 
 
-  const mockWorkData = {
-    title: "Harry Potter and the Goblet of Fire",
-    description: "The fourth book in the Harry Potter franchise...",
-    covers: [12059372],
-    subjects: ["Fantasy", "Magic", "School"],
-    authors: [{ author: { key: "/authors/OL23919A" } }]
-  }
+  // const mockWorkData = {
+  //   title: "Harry Potter and the Goblet of Fire",
+  //   description: "The fourth book in the Harry Potter franchise...",
+  //   covers: [12059372],
+  //   subjects: ["Fantasy", "Magic", "School"],
+  //   authors: [{ author: { key: "/authors/OL23919A" } }]
+  // }
 
   // console.log(isModal)
 

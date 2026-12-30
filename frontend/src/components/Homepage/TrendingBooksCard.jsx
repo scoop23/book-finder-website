@@ -11,14 +11,14 @@ const BOOKS = [
 export function TrendingBooksCard() {
   return (
     <div
-      className="rounded-[18px] border border-white/[0.06] overflow-hidden flex flex-col"
-      style={{ background: "#191920", gridColumn: "2", gridRow: "1" }}
+      className="rounded-[18px] border border-library-border bg-library-surface overflow-hidden flex flex-col"
+      style={{ gridColumn: "2", gridRow: "1" }}
     >
       <div className="flex justify-between items-center px-6 pt-5">
-        <span className="text-[11px] font-medium tracking-[1.5px] uppercase text-[rgba(232,228,220,0.4)]">
+        <span className="text-[11px] font-medium tracking-[1.5px] uppercase text-library-muted">
           Trending this week
         </span>
-        <span className="text-[12px] text-[#c9a96e] cursor-pointer">See all →</span>
+        <span className="text-[12px] text-library-gold-hover cursor-pointer">See all →</span>
       </div>
 
       <div className="flex gap-3 px-6 pb-5 pt-[18px] flex-1 items-end">
@@ -42,10 +42,10 @@ export function TrendingBooksCard() {
                 {book.short}
               </span>
             </div>
-            <div className="text-[11px] font-medium text-[rgba(232,228,220,0.85)] leading-[1.3]">
+            <div className="text-[11px] font-medium text-library-text leading-[1.3]">
               {book.title}
             </div>
-            <div className="text-[10px] text-[rgba(232,228,220,0.35)]">{book.author}</div>
+            <div className="text-[10px] text-library-muted">{book.author}</div>
           </div>
         ))}
       </div>

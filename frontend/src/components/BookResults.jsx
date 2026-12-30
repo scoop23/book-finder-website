@@ -39,12 +39,12 @@ const BookResults = ({ data, isPending }) => {
 
   // totalPages is theoretical aka its sucks
   if (!topOneBook) {
-    return <div className='text-white'>Well. this is awkward There are no english results on this page.</div>
+    return <div className='text-library-text'>Well. this is awkward There are no english results on this page.</div>
     // also awkward because this rarely shows up.
   }
 
   return (
-    <div className='main-content text-black flex flex-col gap-6 items-center max-w-[1300px] font-inter'>
+    <div className='main-content text-library-text flex flex-col gap-6 items-center max-w-[1300px] font-inter'>
       {!data.docs?.length ? (
         // <div className='no-data-books'>
         //   No Books Found!
@@ -53,7 +53,7 @@ const BookResults = ({ data, isPending }) => {
       ) : (
         <>
           {/* {loading && <Loading onFinish={stopLoading}/>} */}
-          <div className='flex flex-row-reverse w-full text-white gap-10 items-center'>
+          <div className='flex flex-row-reverse w-full text-library-text gap-10 items-center'>
             <span className='font-light'>{totalPages} results found in the <span style={{ fontFamily: "'Plainfair Display', serif" }} > Akashic Records. </span></span>
           </div>
           <div className='main-bar flex gap-4 max-w-[1300px] items-center justify-center '>

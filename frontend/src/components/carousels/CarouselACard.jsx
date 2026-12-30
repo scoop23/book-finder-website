@@ -62,7 +62,7 @@ const CarouselACard = forwardRef(({ data }, ref) => {
 
   const hoverTitle = () => { // used react portal to position the tooltip on top of all the divs.
     return createPortal(
-      <div className="fixed w-fit h-fit bg-amber-100 text-[9px] text-black z-2 p-1.5 rounded-2xl border-2 font-inter" ref={titleMessageRef}
+      <div className="fixed w-fit h-fit bg-library-raised text-library-text border border-library-border shadow-md text-[9px] z-2 p-1.5 rounded-2xl font-inter" ref={titleMessageRef}
         style={{
           opacity: 0,
           left: titleRec.left,
@@ -78,12 +78,12 @@ const CarouselACard = forwardRef(({ data }, ref) => {
 
   return (
     <div
-      className="flex flex-col justify-center items-center text-primary-dessertsand gap-2"
+      className="flex flex-col justify-center items-center text-carousel-text gap-2"
       ref={ref}
     >
       <img
         src={smallThumbnail || book_empty}
-        className="max-w-[120px] rounded-[10px] object-cover h-[200px] border-1 border-primary-blackrock"
+        className="max-w-[120px] rounded-[10px] object-cover h-[200px] border border-carousel-border"
       />
       <div
         className="title text-[11px] line-clamp-1 cursor-pointer"

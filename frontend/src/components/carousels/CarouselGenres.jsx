@@ -40,7 +40,7 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
     }
   }
 
-  function offHover(index, theGenre) {
+  function offHover(index) {
     let hexColor = toHex('bg-[#c9a96e]');
     hexColor = hexColor.toLowerCase();
     if (arrGenreCardRef.current[index]) {
@@ -48,7 +48,7 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
         duration: 0.6,
         y: 0,
         boxShadow: `0px 0px 0px 0px ${hexColor}`,
-        borderColor: selectedGenre === theGenre ? '#c9a96e' : '#39343e'
+        clearProps: "border,borderColor"
       })
     }
   }
@@ -76,11 +76,11 @@ const CarouselGenres = ({ genres, dispatch, setGenreColor }) => {
             genreClick(genre);
           }
         }}
-        className={`genre-tag w-[80px] h-[24px] rounded-[6px] font-light bg-zinc-900 text-white cursor-pointer px-2 py-3.5 text-[12px] text-center flex justify-center items-center font-inter`}
+        className="genre-tag w-[80px] h-[24px] rounded-[6px] font-light bg-carousel-card text-carousel-muted border border-carousel-border aria-pressed:bg-carousel-card-active aria-pressed:text-carousel-accent-hover aria-pressed:border-carousel-accent cursor-pointer px-2 py-3.5 text-[12px] text-center flex justify-center items-center font-inter"
         onClick={() => genreClick(genre)}
         ref={(el) => (arrGenreCardRef.current[index] = el)}
         onMouseEnter={() => onHover(index, lowerCasedGenre)}
-        onMouseLeave={() => offHover(index, lowerCasedGenre)}
+        onMouseLeave={() => offHover(index)}
         key={index}
       >
         {theGenre}

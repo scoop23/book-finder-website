@@ -10,10 +10,10 @@ const GENRES = [
 export function GenresCard() {
   return (
     <div
-      className="rounded-[18px] border border-white/[0.06] overflow-hidden flex flex-col p-6"
-      style={{ background: "#191920", gridColumn: "1", gridRow: "2" }}
+      className="rounded-[18px] border border-library-border bg-library-surface overflow-hidden flex flex-col p-6"
+      style={{ gridColumn: "1", gridRow: "2" }}
     >
-      <span className="text-[11px] font-medium tracking-[1.5px] uppercase text-[rgba(232,228,220,0.4)]">
+      <span className="text-[11px] font-medium tracking-[1.5px] uppercase text-library-muted">
         Browse by genre
       </span>
 
@@ -21,14 +21,13 @@ export function GenresCard() {
         {GENRES.map((g) => (
           <button
             key={g.name}
-            className="rounded-[10px] p-3 flex flex-col gap-1 cursor-pointer border border-white/[0.05] text-left transition-all duration-200 hover:border-white/[0.15] hover:bg-white/[0.04]"
-            style={{ background: "transparent" }}
+            className="rounded-[10px] p-3 flex flex-col gap-1 cursor-pointer border border-library-border bg-library-raised/50 text-left transition-all duration-200 hover:border-library-gold hover:bg-library-raised"
           >
             <span className="text-[18px] mb-0.5">{g.icon}</span>
-            <span className="text-[12px] font-medium text-[rgba(232,228,220,0.8)]">
+            <span className="text-[12px] font-medium text-library-text">
               {g.name}
             </span>
-            <span className="text-[11px] text-[rgba(232,228,220,0.3)]">{g.count}</span>
+            <span className="text-[11px] text-library-muted">{g.count}</span>
           </button>
         ))}
       </div>

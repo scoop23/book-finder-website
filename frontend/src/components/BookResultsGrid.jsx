@@ -28,6 +28,7 @@ const BookResultsGrid = ({ remainingBooks, openBookId }) => {
   }
 
   useLayoutEffect(() => {
+    // i remember this was much slower and inefficient.
     // bookCardHTMLArray.current.map((element , index) => {
     //   const ctx = gsap.context(() => {
     //     tl.fromTo(bookCardHTMLArray.current[index] ,

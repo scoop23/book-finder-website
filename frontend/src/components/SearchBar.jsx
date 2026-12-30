@@ -5,6 +5,7 @@ import SearchAuthor from './SearchAuthor.jsx'
 import { BookSearchContext } from '../context/BookSearchContext.jsx';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import SearchPagePaginationResults from './SearchPagePaginationResults.jsx';
+import ThemeToggle from './ui/ThemeToggle.jsx';
 import gsap, { Elastic } from 'gsap';
 // ATTEMPT TO RESTRUCTURE THIS TO SEPERATE COMPONENTS'S
 // TODO: WHEN RELOADING THE TAB GET THE PREVIOUS CLICKED SEARCH
@@ -232,11 +233,13 @@ const SearchBar = () => {
     <div className='search-bar-wrapper flex flex-col '>
 
       <div className='outer-search-bar-container p-[20px] max-w-full min-h-[20px] flex justify-between gap-2 '>
-        <button className='home-button flex flex-row gap-2 items-center rounded-[6px] p-8 border-1 h-[70px] text-amber-100 hover:text-black hover:bg-amber-50 duration-250 transition-all cursor-pointer'
-
-          onClick={() => {
-            navigate('/search')
-          }}><FaHome /></button>
+        <div className='flex gap-2 items-center'>
+          <button className='home-button flex flex-row gap-2 items-center rounded-[6px] p-8 border h-[70px] duration-250 transition-all cursor-pointer'
+            onClick={() => {
+              navigate('/search')
+            }}><FaHome /></button>
+          <ThemeToggle />
+        </div>
         <div className='flex gap-2 buttons-wrapper'>
 
 

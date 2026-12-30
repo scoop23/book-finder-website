@@ -80,7 +80,7 @@ const SearchAuthor = forwardRef(({ dispatch, setClickedSearchAuthor, clickedSear
       <input
         ref={searchAuthorInputRef}
         required
-        className='author-search items-center outline-0 rounded-2xl opacity-0 text-gray-500 placeholder:text-white/[0.5] placeholder:uppercase placeholder:text-[14px] placeholder:tracking-tight
+        className='author-search items-center outline-0 rounded-2xl opacity-0 text-library-text placeholder:text-library-muted placeholder:uppercase placeholder:text-[14px] placeholder:tracking-tight
         pl-2 placeholder:font-light'
         placeholder='Author Name..'
         type="text"

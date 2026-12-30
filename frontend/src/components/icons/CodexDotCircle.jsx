@@ -7,11 +7,10 @@ export function CodexDotCircle({ active }) {
   const circleRef = useRef()
 
   useEffect(() => {
-    gsap.to(circleRef.current , {
-      fill : active ? "#ffffff" : "none",
+    gsap.to(circleRef.current, {
+      fillOpacity: active ? 1 : 0,
       ease: 'power2'
     })
-
   }, [active])
 
   return (
@@ -19,15 +18,16 @@ export function CodexDotCircle({ active }) {
       width="1.5em"
       height="1.5em"
       viewBox="0 0 24 24"
-      className="dot-circle"
+      className="dot-circle text-carousel-text"
     >
       <circle
         ref={circleRef}
         cx={12}
         cy={12}
         r={4}
-        stroke='#ffffff'
-        fill='rgba(255,255,255,0)'
+        stroke="currentColor"
+        fill="currentColor"
+        fillOpacity={active ? 1 : 0}
       />
     </svg>
   )

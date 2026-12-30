@@ -1,7 +1,7 @@
 // LikeButton.jsx
 import React, { useState } from "react";
 
-const LikeButton = ({ fill = "white", size = 24 , clickAnimation }) => {
+const LikeButton = ({ fill = "var(--library-text)", size = 24 , clickAnimation }) => {
   const [isLiked, setIsLiked] = useState(false);
 
   function onLike() {

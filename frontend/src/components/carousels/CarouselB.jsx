@@ -113,23 +113,23 @@ const CarouselB = ({ state, dispatch }) => {
   })
 
   return (
-    <div className="carousel-b-outer-wrapper flex justify-center font-satoshi text-zinc-100 ">
+    <div className="carousel-b-outer-wrapper flex justify-center font-satoshi text-carousel-text">
       <div className="carousel-b-main-wrapper w-[700px] h-[400px] flex items-center justify-center">
-        <div className="carousel-b w-[650px] h-[365px] bg-zinc-900 rounded-2xl border-1 border-white/[0.06] flex flex-col justify-center items-center gap-3.5">
+        <div className="carousel-b w-[650px] h-[365px] bg-carousel rounded-2xl border border-carousel-border flex flex-col justify-center items-center gap-3.5">
           <div className="genre-tags-wrapper flex gap-4 w-[490px] flex-wrap h-[24px]">
             <CarouselGenres genres={genres} dispatch={dispatch} setGenreColor={setGenreColor} />
           </div>
 
           <div className="flex gap-4 w-[600px] items-center justify-center-safe">
-            <div className="bar w-[10px] h-[200px] bg-zinc-900 z-1 rounded-lg"
+            <div className="bar w-[10px] h-[200px] bg-carousel text-carousel z-1 rounded-lg"
               style={{
-                boxShadow: "0 0 25px 20px rgba(24, 24, 27, 3)",
+                boxShadow: "0 0 25px 20px currentColor",
               }}
             ></div>
-            <div className={`carouselB-main flex h-[250px] overflow-hidden  items-center `} style={{
-              boxShadow: `inset 20px 0 20px rgba(24, 24, 27,3),     /* left */
-                          inset -20px 0 20px rgba(24, 24, 27,3),    /* right */
-                          inset 0 0 15px rgba(0, 0, 0, 1)         /* center */`,
+            <div className="carouselB-main flex h-[250px] overflow-hidden items-center text-carousel" style={{
+              boxShadow: `inset 20px 0 20px currentColor,
+                          inset -20px 0 20px currentColor,
+                          inset 0 0 15px var(--carousel-inset-shadow)`,
               width: `${CONTAINERWIDTH}px`
             }}> {/* moved constants to  */}
 
@@ -162,9 +162,9 @@ const CarouselB = ({ state, dispatch }) => {
               }
             </div>
             <div
-              className="bar w-[10px] h-[200px] bg-zinc-900 z-10 rounded-lg"
+              className="bar w-[10px] h-[200px] bg-carousel text-carousel z-10 rounded-lg"
               style={{
-                boxShadow: "0 0 25px 20px rgba(24, 24, 27,3)",
+                boxShadow: "0 0 25px 20px currentColor",
               }}
             ></div>
           </div>

@@ -166,7 +166,7 @@ const SearchPagePaginationResults = ({ totalPages, }) => {
               key={num}
               onClick={() => handlePage(num)}
               ref={(el) => paginationButtonArray.current[index] = el}
-              className={`page-btn max-w-[110px] ${num === page ? 'bg-gray-500 text-black' : ''} px-[15px] py-[10px] rounded-[65px] cursor-pointer hover:bg-gray-500 transition-all duration-250 text-center text-white bg-[#212129] shadow-custom4-first-content`}
+              className={`page-btn max-w-[110px] border ${num === page ? 'bg-library-gold text-library-accent-fg border-library-gold' : 'bg-library-surface text-library-text border-library-border'} px-[15px] py-[10px] rounded-[65px] cursor-pointer hover:bg-library-gold hover:text-library-accent-fg transition-all duration-250 text-center shadow-custom4-first-content`}
             >
               {num}
             </PageLink>

@@ -10,8 +10,8 @@ const GenreTags = ({ genre }) => { // genre is an array of subjects/genre
           genreArray.map((genreName, index) => {
             let genreBuffer = undefined;
             const lowerCasedGenre = genreName?.toLowerCase();
-            const tagStyle = 'border border-[var(--library-border)]';
-            const styleHex = '#342e25';
+            const tagStyle = 'border border-library-border';
+            const styleHex = 'var(--library-active)';
 
             if (genreName.length > 30) {
               genreBuffer = "Genre Too long";
@@ -33,7 +33,7 @@ const GenreTags = ({ genre }) => { // genre is an array of subjects/genre
               </div>
             )
           })) : (
-          <div className={`unkown-tag bg-[#212129] rounded-2xl p-2 text-[12px] font-satoshi max-h-[36px] shadow-custom4-first-content text-center w-[130px] text-white`}>
+          <div className="unkown-tag bg-library-raised text-library-muted border border-library-border rounded-2xl p-2 text-[12px] font-satoshi max-h-[36px] shadow-custom4-first-content text-center w-[130px]">
             Unknown Genre
           </div>
         )

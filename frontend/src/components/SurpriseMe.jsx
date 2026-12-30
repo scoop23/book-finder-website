@@ -156,7 +156,7 @@ const SurpriseMe = ({ state }) => {
 
     if (wrapper && canvas) {
       tl.to(wrapper, {
-        backgroundColor: "white",
+        backgroundColor: "var(--library-raised)",
         duration: 1,
         borderRadius: '15px',
         onComplete: () => {
@@ -276,14 +276,14 @@ const SurpriseMe = ({ state }) => {
     <div className='surprise-me-wrapper h-full font-inter'>
       <div className='surprise-me-main flex justify-center items-center h-full flex-col gap-2'>
 
-        <div className='text-white text-[13px] font-light'>Have no idea what to read?</div>
+        <div className='text-library-text text-[13px] font-light'>Have no idea what to read?</div>
 
-        <div className='surprise-me bg-zinc-900 w-[250px] h-[230px] rounded-2xl border-1 border-white/[0.06]'>
+        <div className='surprise-me w-[250px] h-[230px] rounded-2xl border border-library-border'>
 
           <div className='inner-main flex flex-col w-full h-full justify-center items-center cursor-pointer relative' onMouseEnter={onMouseEnterCanvas} onMouseLeave={onMouseLeaveCanvas} ref={SurpriseMeWrapper}>
             <canvas ref={canvasRef} id='my-canvas' className='absolute rounded-2xl' width={245} height={229} onClick={() => onClick()}></canvas>
             {/* <SvgExample sizeWidth={200} sizeHeight={100}/> */}
-            <div className='you-should-read absolute top-15 opacity-0 ' ref={youShouldReadRef}>
+            <div className='you-should-read text-library-text absolute top-15 opacity-0 ' ref={youShouldReadRef}>
               You Should Read
             </div>
 
@@ -303,7 +303,7 @@ const SurpriseMe = ({ state }) => {
               </div>
             }
 
-            <div className='click-me text-white text-[30px] opacity-0  duration-500 select-none' draggable={false} ref={clickMeRef}>
+            <div className='click-me text-library-text text-[30px] opacity-0 duration-500 select-none' draggable={false} ref={clickMeRef}>
               Click me!
             </div>
 

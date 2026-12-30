@@ -11,7 +11,7 @@ const MainPage = () => {
   const { state, dispatch } = useContext(BookSearchContext);
   return (
     <div className='main-page-outer-wrapper flex flex-col gap-4'>
-      <div className='search-footer flex px-45 gap-2 text-white'>
+      <div className='search-footer flex px-45 gap-2 text-library-text'>
         {/* <span className='p-[20px] font-avenir'>Welcome</span>
         <span className='p-[20px] font-avenir'>User</span> */}
       </div>
@@ -21,34 +21,22 @@ const MainPage = () => {
         >
 
           <div className='inner-main-page flex flex-row max-w-[1300px] gap-4 items-center'>
-            <div className='card shadow-2xl border-white/[0.06] min-w-[500px] h-[400px] rounded-2xl border-1 grow '
-              style={{
-                background: "linear-gradient(135deg, #191920 0%, #1e1a2e 100%)",
-              }}>
+            <div className='card bg-carousel-shell border-carousel-border shadow-2xl min-w-[500px] h-[400px] rounded-2xl border grow'>
               <CarouselA state={state} dispatch={dispatch} />
             </div>
-            <div className='card shadow-2xl border-white/[0.06] max-w-[685px] h-[400px] rounded-2xl border-1 grow'
-              style={{
-                background: "#191920"
-              }}>
+            <div className='card bg-carousel-shell border-carousel-border shadow-2xl max-w-[685px] h-[400px] rounded-2xl border grow'>
               <CarouselB state={state} dispatch={dispatch} />
             </div>
           </div>
 
-          <div className='inner-main-page flex flex-row max-w[1300px] gap-4 items-center'>
-            <div className='card shadow-2xl border-white/[0.06] border-1  min-w-[600px] h-[300px] rounded-2xl grow'
-              style={{
-                background: "#191920"
-              }}>
+          <div className='inner-main-page flex flex-row max-w-[1300px] gap-4 items-center'>
+            <div className='card bg-carousel-shell border-carousel-border shadow-2xl border min-w-[600px] h-[300px] rounded-2xl grow'>
               <Quotes quoteData={state.quoteData} />
             </div>
-            <div className='card shadow-2xl border-white/[0.06] border-1  w-[600px] h-[300px] rounded-2xl grow'
-              style={{
-                background: "#191920"
-              }}>
+            <div className='card bg-carousel-shell border-carousel-border shadow-2xl border w-[600px] h-[300px] rounded-2xl grow'>
               <SurpriseMe state={state} dispatch={dispatch} />
             </div>
-            <div className='card shadow-2xl border-white/[0. border-1  w-[600px] h-[300px] rounded-2xl grow backdrop-blur-2xl'>
+            <div className='card bg-carousel-shell/60 border-carousel-border shadow-2xl border w-[600px] h-[300px] rounded-2xl grow backdrop-blur-2xl'>
             </div>
           </div>
 

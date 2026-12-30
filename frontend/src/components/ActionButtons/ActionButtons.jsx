@@ -63,7 +63,7 @@ const ActionButtons = ({ Ypos, Xpos, hover, sideBarRef, className }) => {
         , '<')
       .to(ellipses[2], { // animate only the last ellipse
         duration: 0.5,
-        fill: "#000000"
+        fill: "var(--library-raised)"
       }, '<')
       .fromTo(ellipses, // can't do independent tween here, will ruin the animation.
         { attr: { cx: 10, rx: 1, ry: 1 } },
@@ -102,7 +102,7 @@ const ActionButtons = ({ Ypos, Xpos, hover, sideBarRef, className }) => {
           <ActionButton key={i} hover={hover} noStroke={false} WidgetRef={sideBarRef} Ypos={-50} ref={(el) => circleRefArray.current[i] = el} Icon={icon} />
         ))
       }
-      <ActionButton hover={hover} noStroke={true} fill={"#191920"} WidgetRef={sideBarRef} Ypos={-50} ref={(el) => circleRefArray.current[widGetArray.length] = el} Icon={SeeMoreButton} />
+      <ActionButton hover={hover} noStroke={true} fill={"var(--library-surface)"} WidgetRef={sideBarRef} Ypos={-50} ref={(el) => circleRefArray.current[widGetArray.length] = el} Icon={SeeMoreButton} />
     </div>
   )
 }

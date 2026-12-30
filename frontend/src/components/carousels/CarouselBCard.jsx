@@ -47,7 +47,7 @@ const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} ,
   
   return (
     <>
-      <div className={`font-inter carouselB-card h-[220px] bg-zinc-800 rounded-[20px]  flex flex-col justify-center `}
+      <div className="font-inter carouselB-card h-[220px] bg-carousel-card text-carousel-text border border-carousel-border rounded-[20px] flex flex-col justify-center"
       style={{
         width : `${CARDWIDTH}px`,
       }} onMouseEnter={whileHover} onMouseLeave={offHoverCard} ref={ref}>
@@ -61,7 +61,7 @@ const CarouselBCard = forwardRef(({ data, CARDWIDTH, whileHover, offHoverCard} ,
               <div className='card-header flex justify-between w-full'>
                 <div className='content-title-header flex justify-between w-full'>
 
-                  <p className='title pt-2 pr-2 line-clamp-2 break-words text-zinc-400 text-[20px]'>
+                  <p className='title pt-2 pr-2 line-clamp-2 break-words text-carousel-text text-[20px]'>
                     {title || "N/A"}
                   </p>
 

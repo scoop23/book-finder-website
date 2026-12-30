@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.js";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -9,30 +10,51 @@
   box-sizing: border-box;
 }
 
-:root {
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --library-bg: #101014;
+  --library-shell: #191920;
   --library-surface: #19191f;
   --library-raised: #24222b;
+  --library-active: #342e25;
   --library-text: #e8e4dc;
   --library-muted: #b0aaa0;
   --library-gold: #c9a96e;
   --library-gold-hover: #dbbf87;
+  --library-accent-fg: #101014;
   --library-border: #39343e;
+  --carousel-inset-shadow: rgba(0, 0, 0, 0.85);
+  /* Constant paper/ink tokens used by BookModal (unchanged across modes) */
   --library-paper: #eee5d5;
   --library-ink: #302b27;
   --mycolor-bg: var(--library-bg);
   --font-monday: 'Monday Feelings';
   --font-fasthin : "Fasthin";
   height: 100%;
-  --color-base:    oklch(52.711% 0.02051 278.712); /* medium lavender gray */
-  --color-dark:    oklch(38.737% 0.00338 286.054); /* darker muted lavender */
-  /* --color-darker:  oklch(17.853% 0.00409 285.914); /* near-deep lavender gray */ 
-  --color-darker : var(--library-raised);
-  --color-light:   oklch(0.65 0.05 280); /* softer pale lavender */
+  --color-base: var(--library-muted);
+  --color-dark: var(--library-raised);
+  --color-darker: var(--library-raised);
+  --color-light: var(--library-muted);
   --color-lighter: var(--library-text);
-  /* --color-mybg: oklch(27.274% 0.00003 271.152); */
   --color-mybg: var(--library-bg);
   --color-border-darker: var(--library-border);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --library-bg: #ded2bd;
+  --library-shell: #eee5d5;
+  --library-surface: #eee5d5;
+  --library-raised: #ded2bd;
+  --library-active: #efe2c0;
+  --library-text: #302b27;
+  --library-muted: #62574b;
+  --library-gold: #c9a96e;
+  --library-gold-hover: #785524;
+  --library-accent-fg: #302b27;
+  --library-border: #d2c4ae;
+  --carousel-inset-shadow: rgba(48, 43, 39, 0.14);
 }
 .blob-group > div {
   width: 60px;
@@ -105,10 +127,10 @@
 }
 
 body{
-  background-color:  var(--color-mybg);
+  background-color: var(--color-mybg);
   color: var(--library-text);
   font-family: Inter;
-  /* transition: 1s all; */
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-monday {
@@ -307,21 +329,21 @@ body{
 .main-bookcard-content .blob-group > div { background-color: var(--library-surface); }
 .main-bookcard-content .sub-content { background-color: var(--library-raised); }
 .main-bookcard-content img { border-color: var(--library-border); }
-.carousel-wrapper .carousel, .carousel-b, .quotes-inner, .surprise-me {
+.quotes-inner, .surprise-me {
   background-color: var(--library-surface); border-color: var(--library-border);
 }
-.carousel-b .bar { background-color: var(--library-surface); }
-.carouselB-card { background-color: var(--library-raised); color: var(--library-text); border: 1px solid var(--library-border); }
-.carouselB-card .title, .the-quote { color: var(--library-text); }
-.author-name { color: var(--library-gold); }
-.genre-tag { background: var(--library-raised); color: var(--library-muted); border: 1px solid var(--library-border); }
-.genre-tag[aria-pressed="true"] { background: #342e25; color: var(--library-gold-hover); border-color: var(--library-gold); }
-.search-bar-wrapper .home-button, .search-bar-wrapper .search-title, .search-bar-wrapper .search-author {
-  border-color: var(--library-border); color: var(--library-gold-hover);
+.the-quote { color: var(--library-text); }
+.author-name { color: var(--library-gold-hover); }
+.search-bar-wrapper .home-button, .search-bar-wrapper .search-title, .search-bar-wrapper .search-author, .search-bar-wrapper .theme-toggle-button {
+  background-color: var(--library-surface);
+  border-color: var(--library-border);
+  color: var(--library-gold-hover);
 }
 .search-bar-wrapper .home-button:hover, .search-bar-wrapper .search-title:hover,
-.search-bar-wrapper .search-author:hover, .search-bar-wrapper .bg-secondary-amberLike {
-  background-color: var(--library-gold); color: var(--library-bg);
+.search-bar-wrapper .search-author:hover, .search-bar-wrapper .theme-toggle-button:hover,
+.search-bar-wrapper .bg-secondary-amberLike {
+  background-color: var(--library-gold);
+  color: var(--library-accent-fg);
 }
 .search-bar-wrapper .search-author-input { border: 1px solid var(--library-border); color: var(--library-text); }
 .search-author-input input { color: var(--library-text); }

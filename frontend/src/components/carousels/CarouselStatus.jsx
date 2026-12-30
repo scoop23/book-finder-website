@@ -26,7 +26,7 @@ export default function CarouselStatus({ request, emptyMessage, variant = 'cover
   }
 
   return (
-    <div className="w-full p-4 text-center text-sm text-zinc-300" role="status">
+    <div className="w-full p-4 text-center text-sm text-carousel-muted" role="status">
       {request.error ? (
         <>
           <p>Unable to load books. Please try again.</p>
